@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#222591">
+<meta name="description" content="Draw glowing kite loops, catch stars and paint the sky with fireworks. A one-minute arcade game for touch and mouse.">
+<title>LoopTail • Kite Festival</title>
+<link rel="icon" href="hero.webp">
+<link rel="preload" as="image" href="bg.webp">
+<link rel="preload" as="image" href="hero.webp">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <defs>
+ <symbol id="playIcon" viewBox="0 0 24 24"><path d="M5 4.8Q5 1.6 8 3.1L21 10.3Q23.7 12 21 13.8L8 21Q5 22.5 5 19Z" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="volume" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Z" fill="currentColor"/><path d="M16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/></symbol>
+ <symbol id="muteIcon" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Z" fill="currentColor"/><path d="M16 9l6 6m-6 0 6-6"/></symbol>
+ <symbol id="fullIcon" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></symbol>
+ <symbol id="exitIcon" viewBox="0 0 24 24"><path d="M9 4v5H4m16 0h-5V4m0 16v-5h5M4 15h5v5"/></symbol>
+ <symbol id="pauseIcon" viewBox="0 0 24 24"><path stroke-width="5" d="M8 5v14m8-14v14"/></symbol>
+ <symbol id="trophy" viewBox="0 0 32 32"><g stroke="#662456" stroke-width="1.7"><path d="M10 6H2Q1 17 13 17M22 6h8q1 11-11 11" stroke="#ffb72e" stroke-width="3"/><path fill="#ffad19" d="M13.8 16h4.4v7L24 26v3H8v-3l5.8-3Z"/><path fill="#ffdf40" d="M6.5 3h19q0 17-9.5 17T6.5 3Z"/><path stroke="white" stroke-width="2" d="M10 6q.5 5 2 7"/></g></symbol>
+ <symbol id="replayIcon" viewBox="0 0 24 24"><path d="M3.6 10a8.6 8.6 0 1 1 2.2 8M3 4v6h6" stroke-width="3"/></symbol>
+ <symbol id="shareIcon" viewBox="0 0 24 24"><path d="M9 14l6-5m-5-4 1-1c5-5 13 2 8 7l-3 3m-2 5-1 1c-5 5-13-2-8-7l3-3" stroke-width="2.7"/></symbol>
+ <symbol id="question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3.1 3.1 0 0 1 6 .7c0 2-3 2.3-3 4m0 3.2h.1"/></symbol>
+ <symbol id="closeIcon" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke-width="3"/></symbol>
+ </defs>
+</svg>
+<main id="game" data-mode="home">
+ <div id="sky"></div><div id="night"></div>
+ <canvas id="field" aria-label="Drag a loop around stars and release to catch them."></canvas>
+ <div id="cover" class="homeOnly">
+  <div id="hero"><img src="hero.webp" draggable="false" alt="A kitten with aviator goggles flying a red and yellow paper kite"></div>
+  <div id="menu">
+   <h1 aria-label="LoopTail">
+   <svg viewBox="0 0 560 334" id="logo" role="img" aria-label="LoopTail">
+    <defs>
+     <linearGradient id="vanilla" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".53" stop-color="#fffde9"/><stop offset="1" stop-color="#ffdc9b"/></linearGradient>
+     <linearGradient id="mango" x2="0" y2="1"><stop stop-color="#fff881"/><stop offset=".5" stop-color="#ffda29"/><stop offset="1" stop-color="#ff9719"/></linearGradient>
+     <g id="topLetters" fill-rule="evenodd">
+      <path d="M43 33Q44 25 54 25L98 23Q106 23 104 32L87 127L136 125L128 168L22 169Z"/>
+      <path id="letterO" d="M210 17C256 17 286 45 280 94C275 140 242 173 194 173C145 173 118 142 124 94C130 48 163 17 210 17ZM205 62C192 62 181 74 179 95C176 115 182 128 196 128C211 128 221 113 224 95C227 74 220 62 205 62Z"/>
+      <use href="#letterO" x="147" y="2"/>
+      <path d="M433 29Q434 22 442 22H489C534 22 552 49 546 87Q540 138 472 137L467 169H411ZM483 63L477 99Q500 99 502 79Q505 62 483 63Z"/>
+     </g>
+     <g id="botLetters" fill-rule="evenodd">
+      <path d="M73 174L208 174L201 216L164 216L148 304L93 304L109 216L66 216Z"/>
+      <path d="M171 304L236 175H305L328 304H273L271 283H231L221 304ZM264 212L244 254H269Z"/>
+      <path d="M353 174H406L383 304H329Z"/>
+      <path d="M426 174H479L464 261L520 260L511 304H403Z"/>
+     </g>
+     <g id="both"><use href="#topLetters"/><use href="#botLetters"/></g>
+     <path id="glint" d="M0-20Q3-4 16 0Q3 3 0 20Q-3 4-16 0Q-3-4 0-20Z"/>
+    </defs>
+    <g transform="translate(1 -2)" stroke-linejoin="round" stroke-linecap="round">
+     <use href="#both" fill="#341954" stroke="#311853" stroke-width="23" y="14"/>
+     <use href="#both" fill="#cc4840" stroke="#39164f" stroke-width="22" y="5"/>
+     <use href="#botLetters" fill="#d74922" stroke="#d74922" stroke-width="6" y="9"/>
+     <use href="#botLetters" fill="url(#mango)" stroke="#ffe55b" stroke-width="5"/>
+     <use href="#topLetters" fill="#802656" stroke="#39164f" stroke-width="23" y="7"/>
+     <use href="#topLetters" fill="#f47a35" stroke="#ee7530" stroke-width="6" y="9"/>
+     <use href="#topLetters" fill="url(#vanilla)" stroke="#fffbea" stroke-width="5"/>
+     <path fill="none" d="M52 66l5-29 25-2m76 28q14-24 42-28m106 29q14-24 42-28m94 25 4-27h22" stroke="white" stroke-width="8"/>
+     <path fill="none" d="M88 191h48m107 11 6-12h25m95 3-2 14m74-16-3 15" stroke="#fffaa4" stroke-width="7"/>
+     <use href="#glint" transform="translate(405 32) scale(.83)" fill="#fff"/>
+     <use href="#glint" transform="translate(36 205) scale(1.15)" fill="#ffdf40" stroke="#fff2a8" stroke-width="3"/>
+     <use href="#glint" transform="translate(511 204) scale(.88)" fill="#fffbc1"/>
+     <use href="#glint" transform="translate(536 223) scale(.45)" fill="#fff"/>
+    </g>
+   </svg></h1>
+   <p id="tag" data-t="tag"></p>
+   <button class="primary" id="start"><svg><use href="#playIcon"/></svg><span data-t="start"></span></button>
+   <button class="textBtn" id="how"><svg><use href="#question"/></svg><span data-t="how"></span></button>
+  </div>
+ </div>
+ <div class="best homeOnly"><svg><use href="#trophy"/></svg><span data-t="best"></span><strong id="bestScore">0</strong></div>
+ <div id="options">
+  <button class="disc homeOnly" id="language" aria-label="Switch to Hinglish">EN</button>
+  <button class="disc" id="audio"><svg><use href="#volume"/></svg></button>
+  <button class="disc homeOnly" id="fullscreen"><svg><use href="#fullIcon"/></svg></button>
+  <button class="disc playOnly" id="pause"><svg><use href="#pauseIcon"/></svg></button>
+ </div>
+ <div class="playOnly" id="hud">
+  <div id="points"><small data-t="score"></small><b id="score">0</b></div>
+  <div id="timeBox"><i></i><b id="clock">60</b></div>
+  <div id="chain"><b id="combo"></b></div>
+  <div id="fever"><span id="feverText"></span><div><b></b></div></div>
+  <div id="guide"></div>
+ </div>
+ <div id="shade" hidden>
+  <section role="dialog" aria-modal="true" aria-labelledby="dialogTitle" id="dialog">
+   <button class="disc" id="close"><svg><use href="#closeIcon"/></svg></button>
+   <h2 id="dialogTitle"></h2>
+   <div id="content"></div>
+   <button class="primary" id="go"><svg><use href="#playIcon"/></svg><span></span></button>
+   <button class="textBtn" id="secondary"></button>
+  </section>
+ </div>
+ <div id="toast" aria-live="polite"></div>
+</main>
+<script src="game.js"></script>
+</body></html>
